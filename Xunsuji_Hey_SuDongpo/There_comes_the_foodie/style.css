@@ -1,0 +1,171 @@
+*{box-sizing:border-box}
+:root{--ink:#35413e;--red:#a32834;--paper:#fffcf4;--edge:#966139;--gold:#f5e7c4}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#26312e;color:var(--ink);font-family:"STKaiti","KaiTi","Microsoft YaHei",serif}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0;touch-action:manipulation}
+button:disabled{cursor:default}
+:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+#stage{position:absolute;width:1920px;height:1080px;transform-origin:top left;overflow:hidden;background:var(--paper)}
+#stage:has(#app:not([hidden]))::before{content:"";position:absolute;inset:0;background:url('./assets/内容页背景.png') center/100% 100% no-repeat;filter:brightness(var(--scene-brightness,1));pointer-events:none}
+#app{width:100%;height:100%;position:relative}
+.imgbtn img{display:block;width:100%;height:100%;object-fit:contain}
+.imgbtn:not(.steamer):enabled:hover,.object:enabled:hover img{filter:brightness(1.1)}
+/* 用可点击的系统文字覆盖原画中的提示、返回与继续。 */
+.intro{position:absolute;left:457px;top:99px;width:691px;height:133px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;font-size:30px;line-height:1.42;text-wrap:balance}
+.intro strong{color:var(--red);font-size:33px;font-weight:bold}
+.intro span{font-size:27px;max-width:640px}
+.legend{position:absolute;left:419px;top:258px;width:125px;height:61px;padding:0;font-size:28px;background:linear-gradient(90deg,transparent,#fcfbf6 10%,#fcfbf6 90%,transparent)}
+.intro-controls{position:absolute;left:559px;top:258px;width:632px;height:61px;padding:0 14px;display:flex;align-items:center;justify-content:flex-end;gap:18px;background:linear-gradient(90deg,transparent,#fcfbf6 47%,#fcfbf6 98%,transparent);font-size:28px}
+.seal,.outline,.ink{padding:8px 18px;line-height:1.2;font-weight:bold;white-space:nowrap}
+.seal,.outline{border:2px solid var(--red);border-radius:8px 4px 9px 5px}
+.seal{background:var(--red);color:var(--paper);box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3px #ffffff75}
+.outline{color:var(--red);background:var(--paper)}
+.seal:hover{background:#842331}
+.outline:hover{background:var(--gold)}
+.intro-controls .ink{padding-inline:13px}
+.ink:hover{color:var(--red);text-decoration:underline;text-underline-offset:.2em}
+/* 沿用画中横板、刀口和灶眼的坐标。 */
+.icon{position:absolute;width:126px;height:67px;left:436px}
+.icon.inactive{opacity:.55}
+.icon.inactive:hover{opacity:.86}
+.shelf{position:absolute;left:600px;top:350px;width:580px;height:350px}
+.plank{position:absolute;left:0;width:548px;height:57px;pointer-events:none}
+.plank-one{top:130px}.plank-two{top:295px}
+.object{position:absolute;z-index:1}
+.object img{display:block;width:100%;height:100%}
+.object.selected img,.object[data-action="rice-steam"].selected:enabled img{filter:drop-shadow(0 0 9px #ac592d)}
+.object.used img{opacity:.55}
+.shelf-name{display:none;position:absolute;left:50%;bottom:93%;transform:translateX(-50%);white-space:nowrap;background:var(--paper);color:#49392e;border:1px solid #b29675;border-radius:5px;padding:3px 8px;font:22px "Microsoft YaHei",sans-serif;pointer-events:none}
+.object:is(:hover,:focus-visible,.preview){z-index:8}
+.object:is(:hover,:focus-visible,.preview) .shelf-name{display:block}
+.stove{position:absolute;left:664px;top:612px;width:556px;height:468px;pointer-events:none}
+.on-stove{position:absolute;z-index:3}
+.steamer{position:absolute;left:933px;top:683px;width:193px;height:148px;z-index:5}
+.oily-bowl:disabled{pointer-events:none}
+.oily-bowl{position:absolute;left:993px;top:757px;width:105px;height:83px;opacity:.5;z-index:4}
+.board{position:absolute;left:703px;top:790px;width:244px;height:104px;pointer-events:none;z-index:2}
+.board-item{position:absolute;z-index:4}
+.knife{position:absolute;left:876px;top:800px;width:67px;height:98px;z-index:5}
+.return-board:disabled{display:none}
+.return-board{position:absolute;left:684px;top:903px;width:89px;height:44px;z-index:4}
+.net-in-use{position:absolute;left:1110px;top:685px;width:100px;height:140px;z-index:2}
+.food-flight{position:absolute;object-fit:contain;z-index:6;pointer-events:none;filter:brightness(var(--scene-brightness,1))}
+.done{position:absolute;left:1193px;top:856px;width:87px;height:50px}
+.helper{position:absolute;left:424px;top:953px;width:472px;padding:6px 12px;font-size:23px;line-height:1.35;color:#383329;background:#faf8eeee;border-radius:6px;z-index:2}
+.helper:empty{display:none}
+.reader{position:absolute;left:1455px;top:60px;width:440px;height:962px;display:flex;flex-direction:column}
+.tabs{height:110px;display:flex;gap:18px;align-items:center}
+.tabs button{width:94px;height:88px}
+.tabs button:not(.active){opacity:.52}
+.tabs button:disabled,.arrow:disabled{opacity:.23}
+.article{height:750px;overflow:auto;padding:5px 26px 12px 8px;line-height:1.55;color:#26231d;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#b69968 transparent;scrollbar-width:thin}
+.article p{margin:0}
+.bottom{height:80px;display:flex;align-items:center;justify-content:space-between;padding-right:15px}
+.arrow{font-size:52px;line-height:1;width:54px}
+.note{width:126px;height:67px}
+/* 恢复原型右上角的收起／展开菜单。 */
+.fold-menu{position:absolute;right:0;top:9px;width:151px;height:492px;z-index:250;filter:brightness(var(--scene-brightness,1))}
+.fold-menu:not(.open){height:147px}
+.fold-background{position:absolute;left:0;top:0;width:151px;height:475px;pointer-events:none}
+.fold-open,.fold-close,.fold-entry{position:absolute;border:0;background:transparent;padding:0;cursor:pointer;color:#343d3a;font-family:"STKaiti","KaiTi",serif}
+.fold-open{left:18px;top:21px;width:133px;height:126px}.fold-open img{width:100%;height:100%}
+.fold-close{left:32px;top:372px;width:100px;height:45px;font-size:23px;text-decoration:underline;text-underline-offset:4px}
+.fold-entry{left:32px;width:100px;height:125px;text-align:center;text-decoration:none}
+.fold-entry img{display:block;width:100px;height:91px;object-fit:contain}
+.fold-entry span{display:block;font-size:25px;line-height:30px}
+.fold-entry:hover img,.fold-open:hover img{filter:brightness(1.12)}
+/* 纸笺在画布上方单独等比缩放，保留灶台与阅读区可见。 */
+#paper{position:fixed;inset:auto;top:49%;margin:0;width:754px;max-width:none;max-height:870px;transform:translate(-50%,-50%) scale(var(--scale));padding:34px 42px;background:var(--paper);color:var(--ink);border:3px solid var(--edge);outline:1px solid #c8a470;outline-offset:-10px;box-shadow:0 12px 32px #38281233;font-size:27px;line-height:1.55;text-align:center;overflow:auto}
+#paper::backdrop{background:#38281612}
+#paper h2{margin:0 0 14px;color:var(--red);font-size:38px}
+#paper p{margin:10px 0;text-wrap:balance}
+#paper blockquote{margin:8px 0 10px;background:#f8efda;color:#553b29;padding:8px 6px;font-size:28px}
+#paper footer{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:24px;flex-wrap:wrap}
+#paper footer button{font:700 27px/1.25 "STKaiti","KaiTi","Microsoft YaHei",serif;white-space:nowrap;color:var(--red);background:var(--paper);padding:9px 17px;min-width:100px;border:2px solid var(--red);border-radius:8px 4px 9px 5px;box-shadow:none;text-decoration:none}
+#paper footer button:is(:hover,:focus-visible){background:var(--red);color:var(--paper)}
+#paper footer button:active{background:#842331}
+#paper:has(blockquote){padding:22px 28px;line-height:1.35}
+#paper:has(blockquote) h2{margin:0;font-size:36px}
+#paper:has(blockquote) footer{margin-top:14px}
+#paper:has(blockquote) p{margin:0}
+/* 为保存反馈留出固定空间，避免挡住“保存”和“取消”。 */
+#paper:has(#note-input){top:calc(50% + 104px * var(--scale));transform-origin:center bottom;transform:translate(-50%,-100%) scale(var(--scale));max-height:600px}
+#paper textarea{display:block;width:100%;font:inherit;resize:none;margin-top:12px;padding:8px;background:white}
+.saved-notes{text-align:left;max-height:165px;overflow:auto;font-size:23px;margin-top:16px;border-top:1px solid #bca68a;padding-top:8px}
+.saved-notes p{white-space:pre-wrap;overflow-wrap:anywhere}
+#narrow{display:none}
+@media (max-width:900px) and (orientation:portrait){
+ #narrow:not([hidden]){position:fixed;left:0;right:0;bottom:calc(50% + 28.125vw + 14px);display:flex;align-items:center;justify-content:center;gap:12px;color:var(--paper);font:16px "Microsoft YaHei",sans-serif}
+ #narrow button{padding:8px;border:1px solid var(--gold);border-radius:5px}
+}
+.directory{position:absolute;left:148px;top:393px;width:130px;height:208px;border-radius:36px}
+.directory:hover{background:#ffe19c20}
+.brush img{height:55px;width:auto;max-width:140px;object-fit:contain}
+.arrow img{width:42px}
+.fold-menu.open>img{width:151px;height:475px}
+.fold-menu.open .fold-close{top:408px}
+#step{position:absolute;z-index:15;max-width:710px;padding:9px 18px;border-radius:8px;background:#23332ee0;color:white;font:25px/1.4 "Microsoft YaHei",sans-serif;pointer-events:none}
+#step{bottom:141px;right:1250px;font-size:22px}
+#toast{position:fixed;inset:auto;left:50%;margin:0;border:0;transform:translateX(-50%) scale(var(--scale));transform-origin:top center;width:max-content;max-width:860px;text-align:center;box-sizing:border-box;padding:10px 21px;border-radius:8px;background:rgba(60,60,60,.91);color:#fff;font:25px/1.4 "Microsoft YaHei",system-ui,sans-serif;pointer-events:none;z-index:300}
+#step:empty,#toast:empty{display:none}
+.helper{font-family:"Microsoft YaHei",sans-serif;top:auto;bottom:20px}
+#star{position:absolute;right:146px;top:5px;width:67px;height:67px;z-index:150;pointer-events:none;filter:drop-shadow(0 3px 6px #8d4c3280)}
+@media(prefers-reduced-motion:no-preference){
+ #star:not([hidden]){animation:glint 3s ease both}
+ @keyframes glint{0%,100%{opacity:0}10%,90%{opacity:1}0%{transform:scale(.65)}10%{transform:scale(1.15)}20%{transform:scale(1)}}
+}
+#panel,.tool-page{position:absolute;inset:0;z-index:100;filter:brightness(var(--scene-brightness,1));background-color:#fffaf0;background-size:cover}
+.panel-back{position:absolute;left:25px;top:25px}
+.panel-back img{width:94px}
+.tool-page{z-index:200}
+#panel[inert],.tool-page[inert],.settings-screen[inert]{visibility:hidden}
+.tool-page.collection,.tool-page.notebook{
+ background:url('./assets/left_title.png') left 12px/330px 1058px no-repeat,
+ url('./assets/收集页Backgroud.png') center/cover no-repeat #fffcf4}
+.tool-page.collection::before{content:'';position:absolute;inset:0;background:url('./assets/Board.png') right center/990px 1080px no-repeat;pointer-events:none}
+.tool-page nav button,.journal-title{position:absolute;writing-mode:vertical-rl;font-size:34px;letter-spacing:8px;display:grid;place-items:center;width:50px;height:110px}
+.tool-page nav button:nth-child(1),.journal-title{left:88px;top:260px;width:83px;height:220px;margin:0;font-size:64px;font-weight:400;color:var(--red)}
+.tool-page nav button:nth-child(2){left:6px;top:537px}
+.tool-page nav button:nth-child(3){left:62px;top:680px}
+.tool-page nav button:nth-child(4){left:32px;top:825px}
+.tool-page nav button:hover{color:var(--red)}
+.album{position:absolute;left:248px;top:56px;display:grid;grid-template-columns:repeat(3,270px);grid-auto-rows:290px;gap:40px 4px;place-items:center}
+.album img{width:225px;display:block}
+.album span{font-size:29px;display:block}
+.album [aria-pressed=true],.album button:hover{color:var(--red);filter:drop-shadow(0 0 10px #9e572652)}
+.entry{position:absolute;left:1340px;top:83px;width:550px;max-height:914px;padding-right:6px;scrollbar-width:thin;scrollbar-color:#b69968 transparent;overflow:auto;text-align:center;font-size:26px}
+.entry img{width:169px}.entry p{margin-top:12px;font-size:25px}.entry h2{line-height:1.1}
+.entry p,.journal p{white-space:pre-wrap;text-align:justify;line-height:1.65;overflow-wrap:anywhere}
+.entry h2{margin:14px 0;font-size:38px;color:var(--red)}
+.tool-page.notebook::before{content:'';position:absolute;inset:0;background:
+ url('./assets/paper.png') 292px 108px/1048px 889px no-repeat,
+ url('./assets/Book.png') 1410px 550px/420px auto no-repeat,
+ url('./assets/papers.png') 1350px 100px/500px auto no-repeat;pointer-events:none}
+.journal{position:absolute;left:413px;top:272px;width:789px;height:574px;overflow:auto;padding:0 30px;font-size:30px;scrollbar-color:#b69968 transparent;scrollbar-width:thin}
+.journal h3{color:var(--red);font-weight:500;margin:18px 0 6px}
+.journal p{margin:0 0 22px}
+#panel.directory{background-image:url('./assets/目录原画.png');left:0;top:0;width:100%;height:100%;border-radius:0}
+#panel.map{overflow:hidden}
+.map-view{width:100%;height:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pinch-zoom;scrollbar-width:none;cursor:grab;user-select:none}
+.map-view::-webkit-scrollbar{display:none}
+.map-view.dragging,.map-view.dragging button{cursor:grabbing}
+.map-view button{touch-action:pan-x pinch-zoom}
+.map-scroll{position:relative;width:2880px;height:1080px;background:url('./assets/原型地图底图.png') center/100% 100% no-repeat}
+.pan{position:absolute;top:505px;width:78px;height:78px;background:#fffcf4dd;border:2px solid #966139;border-radius:50%;box-shadow:0 2px 12px #38281224}
+.pan:hover{background:#fffcf4}
+.pan img{width:40px;vertical-align:middle}
+.pan-prev{left:25px}.pan-next{right:25px}
+#panel.home{background:url('./assets/首页画面.png') center/cover no-repeat #fcfbf6}
+.start-map{position:absolute;left:777px;top:769px}
+.start-map img{display:block;width:366px}
+.home-tools{position:absolute;right:50px;top:30px;display:flex;gap:40px}
+.home-tools button{font-size:32px}
+.home-tools img{width:110px;height:100px;object-fit:contain;display:block}
+#panel.home button:hover{box-shadow:none;color:var(--red);filter:brightness(1.1)}
+#panel [data-page][aria-label="地图"]{position:absolute;left:165px;top:511px;width:122px;height:68px}
+#panel [aria-label="美食家问世"]{position:absolute;left:938px;top:90px;width:213px;height:420px}
+#panel [aria-label="黄州"]{position:absolute;left:1483px;top:439px;width:100px;height:172px}
+#panel [data-page]:not(.panel-back):hover{box-shadow:0 0 0 3px #9c38235c;border-radius:25px}
+
+#panel.map .panel-back{left:32px;top:22px;width:100px;height:100px}
+#panel.map .panel-back img{vertical-align:middle}
