@@ -1,5 +1,7 @@
 # 寻苏记 · Hey, Su Dongpo!
 
+点击跳转网页：[寻苏记](https://felixliu203.github.io/Xunsuji_Hey_SuDongpo/There_comes_the_foodie/index.html)
+
 **中文** · [English](./README.en.md)
 
 《寻苏记》是一部手绘交互读物。读者可以沿着苏东坡走过的地方，阅读他写下的日常琐事，感受他的生活与精神魅力。
