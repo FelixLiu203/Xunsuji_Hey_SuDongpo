@@ -1,25 +1,25 @@
-import {openSettings,applyPreferences} from '../shared/settings.js';
+import {openSettings,applyPreferences} from '../shared/settings.js?v=webp';
 import {articles} from './content.js';
-import {items,initialKitchen,applyAction,nextHint,dishes,hasProgress} from './kitchen.js';
+import {items,initialKitchen,applyAction,nextHint,dishes,hasProgress} from './kitchen.js?v=webp';
 const root=document.querySelector('#app');
 let ui={category:'cookware',article:0,tab:'original',dialogue:0,kitchen:initialKitchen(),activeRecipe:null,menuOpen:false};
-const asset=name=>`./assets/${encodeURIComponent(name)}`;
+const asset=name=>`./assets/webp/${encodeURIComponent(name)}`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=(file,alt='')=>`<img src="${asset(file)}" alt="${esc(alt)}">`;
 const imgButton=(file,label,action,classes,styles='',disabled=false)=>`<button type="button" class="imgbtn ${classes}" style="${styles}" data-action="${action}" aria-label="${label}" title="${label}" ${disabled?'disabled':''}>${img(file)}</button>`;
 function readNotes(){try{const n=JSON.parse(localStorage.getItem('xunsuji-notes-v1')||'[]');return Array.isArray(n)?n:[]}catch{return []}}
 // 碗中内容复用同尺寸的原始素材；倒扣油碗继续使用原型素材。
 const seasonings=[
- {id:'salt',name:'盐',file:'空碗.png',x:0,y:84,w:97,h:80},
- {id:'rice-soup',name:'生米',file:'米饭.png',x:111,y:84,w:97,h:80},
- {id:'ginger',name:'姜汁',file:'碗1.png',x:199,y:84,w:97,h:80},
- {id:'bowl',name:'空碗',file:'空碗倒扣.png',x:299,y:81,w:105,h:83},
- {id:'oil',name:'油壶',file:'油壶.png',x:404,y:0,w:137,h:164},
- {id:'wine',name:'料酒',file:'碗2.png',x:0,y:248,w:97,h:80},
- {id:'radish',name:'萝卜汁',file:'空碗.png',x:103,y:248,w:97,h:80},
- {id:'season-extra',name:'其他配料',file:'碗5.png',x:199,y:248,w:97,h:80},
- {id:'peel',name:'橘皮',file:'碗3.png',x:299,y:248,w:97,h:80},
- {id:'rice-steam',name:'饭米',file:'米饭.png',x:404,y:248,w:97,h:80},
+ {id:'salt',name:'盐',file:'空碗.webp',x:0,y:84,w:97,h:80},
+ {id:'rice-soup',name:'生米',file:'米饭.webp',x:111,y:84,w:97,h:80},
+ {id:'ginger',name:'姜汁',file:'碗1.webp',x:199,y:84,w:97,h:80},
+ {id:'bowl',name:'空碗',file:'空碗倒扣.webp',x:299,y:81,w:105,h:83},
+ {id:'oil',name:'油壶',file:'油壶.webp',x:404,y:0,w:137,h:164},
+ {id:'wine',name:'料酒',file:'碗2.webp',x:0,y:248,w:97,h:80},
+ {id:'radish',name:'萝卜汁',file:'空碗.webp',x:103,y:248,w:97,h:80},
+ {id:'season-extra',name:'其他配料',file:'碗5.webp',x:199,y:248,w:97,h:80},
+ {id:'peel',name:'橘皮',file:'碗3.webp',x:299,y:248,w:97,h:80},
+ {id:'rice-steam',name:'饭米',file:'米饭.webp',x:404,y:248,w:97,h:80},
 ];
 const boardRects={
  carrot:{whole:[750,775,100,80],cut:[781,807,78,48],minced:[780,813,80,30]},
@@ -32,20 +32,20 @@ const boardRects={
 function rectStyle(rect){return `left:${rect[0]}px;top:${rect[1]}px;width:${rect[2]}px;height:${rect[3]}px`}
 function shelfEntries(s){
  if(ui.category==='cookware')return [
-  {id:'pot-fu',name:'釜',file:'原型_釜.png',x:0,y:5,w:181,h:148,hidden:s.pot==='fu'},
-  {id:'pot-li',name:'鬲',file:'原型_鬲.png',x:181,y:0,w:189,h:148,hidden:s.pot==='li'},
-  {id:'steamer',name:'甑',file:'原型_甑.png',x:370,y:5,w:193,h:148,hidden:s.steamer},
+  {id:'pot-fu',name:'釜',file:'原型_釜.webp',x:0,y:5,w:181,h:148,hidden:s.pot==='fu'},
+  {id:'pot-li',name:'鬲',file:'原型_鬲.webp',x:181,y:0,w:189,h:148,hidden:s.pot==='li'},
+  {id:'steamer',name:'甑',file:'原型_甑.webp',x:370,y:5,w:193,h:148,hidden:s.steamer},
  ];
  if(ui.category==='tools')return [
-  {id:'net',name:'网',file:'原型_网.png',x:0,y:0,w:143,h:179,hidden:s.net},
-  {id:'board',name:'菜板',file:'原型_菜板.png',x:153,y:75,w:244,h:104,hidden:s.board},
+  {id:'net',name:'网',file:'原型_网.webp',x:0,y:0,w:143,h:179,hidden:s.net},
+  {id:'board',name:'菜板',file:'原型_菜板.webp',x:153,y:75,w:244,h:104,hidden:s.board},
  ];
  if(ui.category==='ingredients'){
   const rects=[[0,0,176,164],[176,0,199,164],[375,0,195,164],[0,165,176,162],[176,165,199,162],[375,165,195,162]];
-  return items.map((it,i)=>{const [x,y,w,h]=rects[i];return {id:`item-${it.id}`,name:it.name,file:`原型_${it.name}.png`,x,y,w,h,hidden:s.boardItem===it.id||s.placed.includes(it.id)}});
+  return items.map((it,i)=>{const [x,y,w,h]=rects[i];return {id:`item-${it.id}`,name:it.name,file:`原型_${it.name}.webp`,x,y,w,h,hidden:s.boardItem===it.id||s.placed.includes(it.id)}});
  }
  return seasonings.map(it=>({...it,
-   file:it.id==='bowl'&&s.bowlOiled?'油碗.png':s.usedSeasonings.includes(it.id)?'空碗.png':it.file,
+   file:it.id==='bowl'&&s.bowlOiled?'油碗.webp':s.usedSeasonings.includes(it.id)?'空碗.webp':it.file,
    name:it.id==='bowl'&&s.bowlOiled?'油碗':s.usedSeasonings.includes(it.id)?`${it.name}的空碗`:it.name,
    hidden:it.id==='bowl'&&s.bowlPlaced}));
 }
@@ -62,7 +62,7 @@ function playIntoPot(item,stage){
 const modal=document.getElementById('paper');
 const other=()=>ui.activeRecipe==='fish'?'soup':'fish';
 const brush={
- 'intro-next':'继续.png', 'article-prev':'左箭头.png', 'article-next':'右箭头.png',
+ 'intro-next':'继续.webp', 'article-prev':'左箭头.webp', 'article-next':'右箭头.webp',
 };
 function button(id,label,style='ink'){
  const file=brush[id];
@@ -125,26 +125,26 @@ function render(focus){
  const key=ui.article+'-'+ui.tab;
  const scroll=oldArticle?.dataset.page===key?oldArticle.scrollTop:0;
  const a=articles[ui.article],s=ui.kitchen;
- const tabs=[['original','原文.png','原文'],['translation','翻译.png','译文'],['notes','注释.png','注释']];
- const cats=[['cookware','炊具.png','炊具'],['ingredients','食材.png','食材'],['seasoning','配料.png','配料'],['tools','工具.png','工具']];
+ const tabs=[['original','原文.webp','原文'],['translation','翻译.webp','译文'],['notes','注释.webp','注释']];
+ const cats=[['cookware','炊具.webp','炊具'],['ingredients','食材.webp','食材'],['seasoning','配料.webp','配料'],['tools','工具.webp','工具']];
  const current=items.find(x=>x.id===s.boardItem),body=readingBody(a,ui.tab);
  const boardFile=current&&(s.cutStage===0?current.full:s.cutStage===2&&current.minced?current.minced:current.cut);
  const boardRect=current&&(s.cutStage===0?boardRects[current.id].whole:s.cutStage===2&&current.minced?boardRects[current.id].minced:boardRects[current.id].cut);
  root.innerHTML=`
  ${dialogue(s)}
  ${cats.map(([id,file,name],i)=>imgButton(file,name,`cat-${id}`,`icon ${ui.category===id?'':'inactive'}`,`top:${370+i*85}px`)).join('')}
- <div class="shelf" aria-label="物品栏"><img class="plank plank-one" src="${asset('横板.png')}" alt=""><img class="plank plank-two" src="${asset('横板.png')}" alt="">${shelfEntries(s).map(it=>`<button class="object ${s.usedSeasonings.includes(it.id)?'used':''} ${ui.category==='seasoning'?'seasoning':''} ${(it.id==='oil'&&s.oilSelected)||(it.id==='rice-steam'&&s.steamRiceSelected)?'selected':''}" style="left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px;${it.hidden?'visibility:hidden':''}" data-action="${it.id}" aria-label="${esc(it.name)}" >${img(it.file)}${!it.hidden?`<span class="shelf-name">${esc(it.name)}</span>`:''}</button>`).join('')}</div>
- <img class="stove" src="${asset('灶台.png')}" alt="灶台">
- ${s.pot?imgButton(s.pot==='fu'?'原型_釜.png':'原型_鬲.png',s.oilSelected&&s.pot==='fu'?'给釜涂油':'放回灶上的'+(s.pot==='fu'?'釜':'鬲'),'return-pot','on-stove',s.pot==='fu'?'left:960px;top:757px;width:181px;height:148px':'left:942px;top:752px;width:189px;height:148px'):''}
- ${s.steamer?imgButton('原型_甑.png',s.steamRiceSelected?'将饭米放入甑':s.usedSeasonings.includes('rice-steam')?'放回甑（已有饭米）':'放回甑',s.steamRiceSelected?'add-steam-rice':'return-steamer','steamer'):''}
- ${s.bowlPlaced?imgButton('油碗.png','放回油碗','return-bowl','oily-bowl','',s.steamer||s.oilSelected):''}
- ${s.board?`<img class="board" src="${asset('原型_菜板.png')}" alt="菜板">${s.boardItem?'':imgButton('放回.png','放回菜板','return-board','return-board')}`:''}
- ${s.boardItem?`${imgButton(boardFile,s.cutStage?`将切好的${current.name}放入炊具`:`切分${current.name}`,s.cutStage?'add':'cut','board-item',rectStyle(boardRect))}${imgButton('放回.png',`放回${current.name}`,'return-item','return-board')}<button class="knife" data-action="cut" aria-label="使用菜刀切分${esc(current.name)}" title="使用菜刀切分"></button>`:''}
- ${s.net?imgButton('网.png','放回网','return-net','net-in-use'):''}
- ${imgButton('完成.png','完成烹饪','finish','done')}
+ <div class="shelf" aria-label="物品栏"><img class="plank plank-one" src="${asset('横板.webp')}" alt=""><img class="plank plank-two" src="${asset('横板.webp')}" alt="">${shelfEntries(s).map(it=>`<button class="object ${s.usedSeasonings.includes(it.id)?'used':''} ${ui.category==='seasoning'?'seasoning':''} ${(it.id==='oil'&&s.oilSelected)||(it.id==='rice-steam'&&s.steamRiceSelected)?'selected':''}" style="left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px;${it.hidden?'visibility:hidden':''}" data-action="${it.id}" aria-label="${esc(it.name)}" >${img(it.file)}${!it.hidden?`<span class="shelf-name">${esc(it.name)}</span>`:''}</button>`).join('')}</div>
+ <img class="stove" src="${asset('灶台.webp')}" alt="灶台">
+ ${s.pot?imgButton(s.pot==='fu'?'原型_釜.webp':'原型_鬲.webp',s.oilSelected&&s.pot==='fu'?'给釜涂油':'放回灶上的'+(s.pot==='fu'?'釜':'鬲'),'return-pot','on-stove',s.pot==='fu'?'left:960px;top:757px;width:181px;height:148px':'left:942px;top:752px;width:189px;height:148px'):''}
+ ${s.steamer?imgButton('原型_甑.webp',s.steamRiceSelected?'将饭米放入甑':s.usedSeasonings.includes('rice-steam')?'放回甑（已有饭米）':'放回甑',s.steamRiceSelected?'add-steam-rice':'return-steamer','steamer'):''}
+ ${s.bowlPlaced?imgButton('油碗.webp','放回油碗','return-bowl','oily-bowl','',s.steamer||s.oilSelected):''}
+ ${s.board?`<img class="board" src="${asset('原型_菜板.webp')}" alt="菜板">${s.boardItem?'':imgButton('放回.webp','放回菜板','return-board','return-board')}`:''}
+ ${s.boardItem?`${imgButton(boardFile,s.cutStage?`将切好的${current.name}放入炊具`:`切分${current.name}`,s.cutStage?'add':'cut','board-item',rectStyle(boardRect))}${imgButton('放回.webp',`放回${current.name}`,'return-item','return-board')}<button class="knife" data-action="cut" aria-label="使用菜刀切分${esc(current.name)}" title="使用菜刀切分"></button>`:''}
+ ${s.net?imgButton('网.webp','放回网','return-net','net-in-use'):''}
+ ${imgButton('完成.webp','完成烹饪','finish','done')}
  <div class="helper" aria-live="polite">${s.placed.length||s.usedSeasonings.length?'已放入：'+[...s.placed.map(id=>items.find(it=>it.id===id)?.name),...s.usedSeasonings.map(id=>seasonings.find(it=>it.id===id)?.name)].filter(Boolean).join('、'):''}</div>
  <button class="directory" data-action="directory" aria-label="目录"></button>
- <section class="reader" aria-label="古文阅读"><div class="tabs">${tabs.map(([id,file,label])=>imgButton(file,label,`tab-${id}`,ui.tab===id?'active':'','',!a[id])).join('')}</div><div class="article" data-page="${key}" tabindex="0" aria-label="${esc(a.title)} ${esc(ui.tab)}"><p>${esc(body)}</p></div><div class="bottom"><button class="plain arrow" data-action="article-prev" aria-label="上一篇" ${ui.article===0?'disabled':''}>${img(brush['article-prev'])}</button>${imgButton('记一笔.png','记一笔','note','note')}<button class="plain arrow" data-action="article-next" aria-label="下一篇" ${ui.article===articles.length-1?'disabled':''}>${img(brush['article-next'])}</button></div></section>
+ <section class="reader" aria-label="古文阅读"><div class="tabs">${tabs.map(([id,file,label])=>imgButton(file,label,`tab-${id}`,ui.tab===id?'active':'','',!a[id])).join('')}</div><div class="article" data-page="${key}" tabindex="0" aria-label="${esc(a.title)} ${esc(ui.tab)}"><p>${esc(body)}</p></div><div class="bottom"><button class="plain arrow" data-action="article-prev" aria-label="上一篇" ${ui.article===0?'disabled':''}>${img(brush['article-prev'])}</button>${imgButton('记一笔.webp','记一笔','note','note')}<button class="plain arrow" data-action="article-next" aria-label="下一篇" ${ui.article===articles.length-1?'disabled':''}>${img(brush['article-next'])}</button></div></section>
  `;
  root.querySelector('.article').scrollTop=scroll;
  if(s.completed){
@@ -345,11 +345,11 @@ function setMenu(open=false,focus=false){
  ui.menuOpen=open&&!quickMenu.hidden;
  quickMenu.classList.toggle('open',ui.menuOpen);
  if(quickMenu.hidden){quickMenu.replaceChildren();return;}
- const entries=[['notebook','笔记','菜单_笔记.png'],['collection','收集','菜单_收集.png'],['open-settings','设置','菜单_设置.png']];
- const expanded=img('菜单_展开.png')+entries.map(([id,label,file],i)=>
+ const entries=[['notebook','笔记','菜单_笔记.webp'],['collection','收集','菜单_收集.webp'],['open-settings','设置','菜单_设置.webp']];
+ const expanded=img('菜单_展开.webp')+entries.map(([id,label,file],i)=>
   `<button class="fold-entry" style="top:${32+i*126}px" data-action="${id}">${img(file)}<span>${label}</span></button>`).join('')+
   '<button class="fold-close" data-action="toggle-menu" aria-expanded="true">收起</button>';
- const toggle='<button class="fold-open" data-action="toggle-menu" aria-label="展开菜单" aria-expanded="false">'+img('菜单_收起.png')+'</button>';
+ const toggle='<button class="fold-open" data-action="toggle-menu" aria-label="展开菜单" aria-expanded="false">'+img('菜单_收起.webp')+'</button>';
  quickMenu.innerHTML=ui.menuOpen?expanded:toggle;
  if(focus)quickMenu.querySelector('button').focus({preventScroll:true});
 }
@@ -363,9 +363,9 @@ document.addEventListener('pointerdown',e=>{
  if(ui.menuOpen&&!quickMenu.contains(e.target))setMenu();
 });
 const collections=[
- {name:'李樵',file:'liyan.png',text:copy.C2},
- {name:'陈慥',file:'chenjichang.png',text:copy.C1},
- {name:'融合创意菜',file:'chuangyironghecai.png',text:copy.A1}
+ {name:'李樵',file:'liyan.webp',text:copy.C2},
+ {name:'陈慥',file:'chenjichang.webp',text:copy.C1},
+ {name:'融合创意菜',file:'chuangyironghecai.webp',text:copy.A1}
 ];
 function collection(tab='人物',index=-1){
  const cards=tab==='人物'?[0,1]:tab==='成就'&&unlocked?[2]:[];
@@ -374,11 +374,11 @@ function collection(tab='人物',index=-1){
   `<button data-tab="${t}" aria-pressed="${tab===t}">${t}</button>`).join('')}</nav>
  <div class="album">${Array.from({length:9},(_,i)=>{
   const id=cards[i],entry=collections[id];
-  return entry?`<button data-entry="${id}" aria-pressed="${id===index}">${img(entry.file)}<span>${entry.name}</span></button>`:img('lock1.png','未解锁');
+  return entry?`<button data-entry="${id}" aria-pressed="${id===index}">${img(entry.file)}<span>${entry.name}</span></button>`:img('lock1.webp','未解锁');
  }).join('')}</div>
  <article class="entry" tabindex="0" aria-live="polite">${selected?
-  img(index===2?'chuangyironghecai_bowl.png':selected.file)+'<h2>'+selected.name+'</h2><p>'+esc(selected.text)+'</p>':
-  img('lock1.png','未解锁')}</article>`;
+  img(index===2?'chuangyironghecai_bowl.webp':selected.file)+'<h2>'+selected.name+'</h2><p>'+esc(selected.text)+'</p>':
+  img('lock1.webp','未解锁')}</article>`;
 }
 // 保留原页面节点，返回时地图、阅读位置和烹饪状态都不需要重建。
 function openTool(name,from){
@@ -428,7 +428,7 @@ function drawTool(element,name,tab,index){
   const list=readNotes().map(n=>'<h3>'+esc(n.article)+'</h3><p>'+esc(n.text)+'</p>').join('');
   body='<h2 class="journal-title">笔记</h2><article class="journal" tabindex="0">'+(list||'<p>还没有笔记。</p>')+'</article>';
  }
- element.innerHTML=body+'<button class="panel-back" aria-label="返回">'+img('返回.png')+'</button>';
+ element.innerHTML=body+'<button class="panel-back" aria-label="返回">'+img('返回.webp')+'</button>';
  const focus=index!=null?'[data-entry="'+index+'"]':tab?'[data-tab="'+tab+'"]':'.panel-back';
  element.querySelector(focus).focus({preventScroll:true});
 }
@@ -459,11 +459,11 @@ function drawPage(name){
  let body='';
  if(name==='directory')body='<button data-page="map" aria-label="地图"></button><button data-page="close" aria-label="美食家问世"></button>';
  if(name==='home')body=`
-  <button class="start-map" data-page="map" aria-label="开始进入">${img('开始进入.png')}</button>
+  <button class="start-map" data-page="map" aria-label="开始进入">${img('开始进入.webp')}</button>
   <div class="home-tools">
-   <button data-page="notebook">${img('菜单_笔记.png')}笔记</button>
-   <button data-page="collection">${img('菜单_收集.png')}收集</button>
-   <button data-page="settings">${img('菜单_设置.png')}设置</button>
+   <button data-page="notebook">${img('菜单_笔记.webp')}笔记</button>
+   <button data-page="collection">${img('菜单_收集.webp')}收集</button>
+   <button data-page="settings">${img('菜单_设置.webp')}设置</button>
   </div>`;
  if(name==='map')body=`
   <div class="map-view" tabindex="0" aria-label="地图，可左右滑动">
@@ -471,7 +471,7 @@ function drawPage(name){
   </div>
   <button class="pan pan-prev" aria-label="向左查看地图">${img(brush['article-prev'])}</button>
   <button class="pan pan-next" aria-label="向右查看地图">${img(brush['article-next'])}</button>`;
- if(name==='map')body+='<button class="panel-back" data-page="home" aria-label="返回">'+img('返回.png')+'</button>';
+ if(name==='map')body+='<button class="panel-back" data-page="home" aria-label="返回">'+img('返回.webp')+'</button>';
  panel.innerHTML=body;
  if(name==='map')bindMap();
  const focus=name==='directory'?'[data-page="close"]':name==='home'?'.start-map':'.map-view';

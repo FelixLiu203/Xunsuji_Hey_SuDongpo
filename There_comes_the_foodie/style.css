@@ -6,7 +6,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 button:disabled{cursor:default}
 :focus-visible{outline:4px solid var(--red);outline-offset:3px}
 #stage{position:absolute;width:1920px;height:1080px;transform-origin:top left;overflow:hidden;background:var(--paper)}
-#stage:has(#app:not([hidden]))::before{content:"";position:absolute;inset:0;background:url('./assets/内容页背景.png') center/100% 100% no-repeat;filter:brightness(var(--scene-brightness,1));pointer-events:none}
+#stage:has(#app:not([hidden]))::before{content:"";position:absolute;inset:0;background:url('./assets/webp/内容页背景.webp') center/100% 100% no-repeat;filter:brightness(var(--scene-brightness,1));pointer-events:none}
 #app{width:100%;height:100%;position:relative}
 .imgbtn img{display:block;width:100%;height:100%;object-fit:contain}
 .imgbtn:not(.steamer):enabled:hover,.object:enabled:hover img{filter:brightness(1.1)}
@@ -120,9 +120,9 @@ button:disabled{cursor:default}
 .tool-page{z-index:200}
 #panel[inert],.tool-page[inert],.settings-screen[inert]{visibility:hidden}
 .tool-page.collection,.tool-page.notebook{
- background:url('./assets/left_title.png') left 12px/330px 1058px no-repeat,
- url('./assets/收集页Backgroud.png') center/cover no-repeat #fffcf4}
-.tool-page.collection::before{content:'';position:absolute;inset:0;background:url('./assets/Board.png') right center/990px 1080px no-repeat;pointer-events:none}
+ background:url('./assets/webp/left_title.webp') left 12px/330px 1058px no-repeat,
+ url('./assets/webp/收集页Backgroud.webp') center/cover no-repeat #fffcf4}
+.tool-page.collection::before{content:'';position:absolute;inset:0;background:url('./assets/webp/Board.webp') right center/990px 1080px no-repeat;pointer-events:none}
 .tool-page nav button,.journal-title{position:absolute;writing-mode:vertical-rl;font-size:34px;letter-spacing:8px;display:grid;place-items:center;width:50px;height:110px}
 .tool-page nav button:nth-child(1),.journal-title{left:88px;top:260px;width:83px;height:220px;margin:0;font-size:64px;font-weight:400;color:var(--red)}
 .tool-page nav button:nth-child(2){left:6px;top:537px}
@@ -138,24 +138,24 @@ button:disabled{cursor:default}
 .entry p,.journal p{white-space:pre-wrap;text-align:justify;line-height:1.65;overflow-wrap:anywhere}
 .entry h2{margin:14px 0;font-size:38px;color:var(--red)}
 .tool-page.notebook::before{content:'';position:absolute;inset:0;background:
- url('./assets/paper.png') 292px 108px/1048px 889px no-repeat,
- url('./assets/Book.png') 1410px 550px/420px auto no-repeat,
- url('./assets/papers.png') 1350px 100px/500px auto no-repeat;pointer-events:none}
+ url('./assets/webp/paper.webp') 292px 108px/1048px 889px no-repeat,
+ url('./assets/webp/Book.webp') 1410px 550px/420px auto no-repeat,
+ url('./assets/webp/papers.webp') 1350px 100px/500px auto no-repeat;pointer-events:none}
 .journal{position:absolute;left:413px;top:272px;width:789px;height:574px;overflow:auto;padding:0 30px;font-size:30px;scrollbar-color:#b69968 transparent;scrollbar-width:thin}
 .journal h3{color:var(--red);font-weight:500;margin:18px 0 6px}
 .journal p{margin:0 0 22px}
-#panel.directory{background-image:url('./assets/目录原画.png');left:0;top:0;width:100%;height:100%;border-radius:0}
+#panel.directory{background-image:url('./assets/webp/目录原画.webp');left:0;top:0;width:100%;height:100%;border-radius:0}
 #panel.map{overflow:hidden}
 .map-view{width:100%;height:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pinch-zoom;scrollbar-width:none;cursor:grab;user-select:none}
 .map-view::-webkit-scrollbar{display:none}
 .map-view.dragging,.map-view.dragging button{cursor:grabbing}
 .map-view button{touch-action:pan-x pinch-zoom}
-.map-scroll{position:relative;width:2880px;height:1080px;background:url('./assets/原型地图底图.png') center/100% 100% no-repeat}
+.map-scroll{position:relative;width:2880px;height:1080px;background:url('./assets/webp/原型地图底图.webp') center/100% 100% no-repeat}
 .pan{position:absolute;top:505px;width:78px;height:78px;background:#fffcf4dd;border:2px solid #966139;border-radius:50%;box-shadow:0 2px 12px #38281224}
 .pan:hover{background:#fffcf4}
 .pan img{width:40px;vertical-align:middle}
 .pan-prev{left:25px}.pan-next{right:25px}
-#panel.home{background:url('./assets/首页画面.png') center/cover no-repeat #fcfbf6}
+#panel.home{background:url('./assets/webp/首页画面.webp') center/cover no-repeat #fcfbf6}
 .start-map{position:absolute;left:777px;top:769px}
 .start-map img{display:block;width:366px}
 .home-tools{position:absolute;right:50px;top:30px;display:flex;gap:40px}

@@ -1,10 +1,10 @@
 export const items = [
-  {id:'carrot', name:'胡萝卜', full:'胡萝卜完整.png', cut:'胡萝卜切分.png', minced:'胡萝卜切碎.png'},
-  {id:'scallion', name:'葱', full:'葱完整.png', cut:'葱切分.png'},
-  {id:'turnip', name:'蔓菁', full:'蔓菁完整.png', cut:'蔓菁切分.png'},
-  {id:'cabbage', name:'白菜', full:'白菜完整.png', cut:'白菜切分.png'},
-  {id:'shepherd', name:'荠菜', full:'荠菜完整.png', cut:'荠菜切分.png'},
-  {id:'fish', name:'鱼', full:'鱼完整.png', cut:'鱼切分.png'},
+  {id:'carrot', name:'胡萝卜', full:'胡萝卜完整.webp', cut:'胡萝卜切分.webp', minced:'胡萝卜切碎.webp'},
+  {id:'scallion', name:'葱', full:'葱完整.webp', cut:'葱切分.webp'},
+  {id:'turnip', name:'蔓菁', full:'蔓菁完整.webp', cut:'蔓菁切分.webp'},
+  {id:'cabbage', name:'白菜', full:'白菜完整.webp', cut:'白菜切分.webp'},
+  {id:'shepherd', name:'荠菜', full:'荠菜完整.webp', cut:'荠菜切分.webp'},
+  {id:'fish', name:'鱼', full:'鱼完整.webp', cut:'鱼切分.webp'},
 ];
 export function initialKitchen(){return {pot:null,steamer:false,board:false,net:false,boardItem:null,cutStage:0,placed:[],usedSeasonings:[],oilSelected:false,steamRiceSelected:false,potOiled:false,bowlOiled:false,bowlPlaced:false,completed:null};}
 

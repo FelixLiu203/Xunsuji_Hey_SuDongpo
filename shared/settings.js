@@ -7,7 +7,7 @@ export function applyPreferences(prefs=readPreferences()){
  const root=document.documentElement;root.style.setProperty('--reading-size',({small:24,medium:27,large:32})[prefs.font]+'px');root.style.setProperty('--scene-brightness',String(prefs.brightness/100));
 }
 function savePreferences(prefs){try{localStorage.setItem(storageKey,JSON.stringify(prefs));return true;}catch{return false;}}
-const url=name=>new URL('./assets/'+encodeURIComponent(name),import.meta.url).href;
+const url=name=>new URL('./assets/webp/'+encodeURIComponent(name),import.meta.url).href;
 export function openSettings({onClose=()=>{},onFeedback}={}){
  const stage=document.getElementById('stage');if(!stage||stage.querySelector('.settings-screen'))return;
  const p=readPreferences();const screen=document.createElement('section');screen.className='settings-screen';screen.setAttribute('aria-label','设置');
@@ -17,13 +17,13 @@ export function openSettings({onClose=()=>{},onFeedback}={}){
  <div class="setting-sign" aria-hidden="true">设置</div>
  <div class="setting-heading" style="top:125px">画 面</div><div class="setting-heading" style="top:478px">音 乐</div><div class="setting-heading" style="top:714px">存 档</div><div class="setting-heading" style="top:840px">语 言</div>
  <div class="setting-label" style="top:132px">画质</div><div class="setting-label" style="top:222px">字号</div><div class="setting-label" style="top:322px">亮度</div>
- ${imgButton('quality-low','画质低，暂未接入','图层 1008.png',650,120,true)}${imgButton('quality-medium','画质中，暂未接入','图层 1212.png',775,120,true)}${imgButton('quality-high','画质高，暂未接入','图层 1206.png',910,120,true)}<span class="setting-hint" style="left:1040px;top:150px">画质调整暂未接入</span>
- ${imgButton('font-small','小字号','图层 1209.png',650,210,false,p.font==='small')}${imgButton('font-medium','中字号','图层 1212.png',775,210,false,p.font==='medium')}${imgButton('font-large','大字号','图层 1210.png',910,210,false,p.font==='large')}<span class="setting-hint" style="left:1040px;top:245px">应用于美食页正文</span>
+ ${imgButton('quality-low','画质低，暂未接入','图层 1008.webp',650,120,true)}${imgButton('quality-medium','画质中，暂未接入','图层 1212.webp',775,120,true)}${imgButton('quality-high','画质高，暂未接入','图层 1206.webp',910,120,true)}<span class="setting-hint" style="left:1040px;top:150px">画质调整暂未接入</span>
+ ${imgButton('font-small','小字号','图层 1209.webp',650,210,false,p.font==='small')}${imgButton('font-medium','中字号','图层 1212.webp',775,210,false,p.font==='medium')}${imgButton('font-large','大字号','图层 1210.webp',910,210,false,p.font==='large')}<span class="setting-hint" style="left:1040px;top:245px">应用于美食页正文</span>
  <div class="setting-slider" style="left:700px;top:329px"><label class="sr-only" for="setting-brightness">页面亮度</label><input id="setting-brightness" type="range" min="65" max="100" step="5" value="${p.brightness}"><output for="setting-brightness">${p.brightness}%</output></div>
  <div class="setting-label music-label" style="top:482px">音效音量</div><div class="setting-label music-label" style="top:578px">音乐音量</div>
  <div class="setting-slider disabled-slider" style="left:795px;top:494px"><input type="range" min="0" max="100" value="50" disabled aria-label="音效音量，暂未接入"><span>暂无音效</span></div><div class="setting-slider disabled-slider" style="left:795px;top:590px"><input type="range" min="0" max="100" value="50" disabled aria-label="音乐音量，暂未接入"><span>暂无音乐</span></div>
- <div class="setting-disabled-icons" style="left:520px;top:709px"><img src="${url('zhong-4.png')}" alt=""><img src="${url('zhong-3.png')}" alt=""><span>存档功能暂未接入</span></div>
- <div class="setting-language" style="left:520px;top:835px"><img src="${url('zhong-2.png')}" alt="简体（当前）"><img class="disabled" src="${url('zhong-1.png')}" alt="繁体（暂未接入）"><span>繁体暂未接入</span></div>
+ <div class="setting-disabled-icons" style="left:520px;top:709px"><img src="${url('zhong-4.webp')}" alt=""><img src="${url('zhong-3.webp')}" alt=""><span>存档功能暂未接入</span></div>
+ <div class="setting-language" style="left:520px;top:835px"><img src="${url('zhong-2.webp')}" alt="简体（当前）"><img class="disabled" src="${url('zhong-1.webp')}" alt="繁体（暂未接入）"><span>繁体暂未接入</span></div>
  <aside class="setting-about"><h2>关于寻苏记</h2><p>黄州 · 美食篇</p></aside>
  <div class="setting-toast" role="status" aria-live="polite"></div>`;
  stage.append(screen);
