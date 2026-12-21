@@ -1,5 +1,7 @@
 # Hey, Su Dongpo! · 寻苏记
 
+[Try the demo](https://felixliu203.github.io/Xunsuji_Hey_SuDongpo/There_comes_the_foodie/index.html)
+
 [中文](./README.md) · **English**
 
 *Hey, Su Dongpo!* is a hand-drawn, interactive journey through the life and writings of Su Shi, better known as Su Dongpo. 
